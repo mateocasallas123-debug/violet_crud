@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ "Editar Doll" if doll else "Nueva Doll" }}</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input class="form-control" name="name" value="{{ doll.name if doll else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Edad</label>
+    <input class="form-control" name="age" type="number" min="12" value="{{ doll.age if doll else '' }}" required>
+  </div>
+  <div class="form-check form-switch mb-3">
+    <input class="form-check-input" type="checkbox" name="active" id="activeSwitch" {% if doll and doll.active %}checked{% elif not doll %}checked{% endif %}>
+    <label class="form-check-label" for="activeSwitch">Activa</label>
+  </div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+  <a href="{{ url_for('dolls_list') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

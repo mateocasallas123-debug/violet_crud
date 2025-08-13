@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Cartas</h2>
+  <a class="btn btn-success" href="{{ url_for('letters_new') }}">Nueva Carta</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto">
+    <input class="form-control" name="q" placeholder="Buscar por cliente o ciudad" value="{{ q or '' }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary">Buscar</button>
+  </div>
+</form>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Cliente</th><th>Doll</th><th>Fecha</th><th>Estado</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in letters %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.client.name }}</td>
+      <td>{{ l.doll.name if l.doll else "-" }}</td>
+      <td>{{ l.created_on }}</td>
+      <td>
+        <span class="badge bg-{% if l.status=='borrador' %}secondary{% elif l.status=='revisado' %}warning{% else %}success{% endif %}">
+          {{ l.status }}
+        </span>
+      </td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('letters_detail', id=l.id) }}">Ver</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('letters_edit', id=l.id) }}">Editar</a>
+        {% if l.status=='borrador' %}
+        <form method="post" action="{{ url_for('letters_delete', id=l.id) }}" style="display:inline;" onsubmit="return confirm('¿Eliminar esta carta?');">
+          <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

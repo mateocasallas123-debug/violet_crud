@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ "Editar Carta" if letter else "Nueva Carta" }}</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Cliente</label>
+    <select class="form-select" name="client_id" {% if letter %}disabled{% endif %} required>
+      {% for c in clients %}
+      <option value="{{ c.id }}" {% if letter and letter.client_id == c.id %}selected{% endif %}>{{ c.name }} ({{ c.city }})</option>
+      {% endfor %}
+    </select>
+    {% if letter %}<div class="form-text">El cliente no puede cambiarse.</div>{% endif %}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Doll asignada</label>
+    <select class="form-select" name="doll_id">
+      <option value="auto">Auto (sugerida)</option>
+      {% for d in dolls %}
+      <option value="{{ d.id }}" {% if letter and letter.doll_id == d.id %}selected{% endif %}>
+        {{ d.name }} {% if not d.active %}(inactiva){% endif %} - en proceso: {{ d.in_process_count }}
+      </option>
+      {% endfor %}
+    </select>
+    <div class="form-text">La lógica asigna una Doll activa con &lt; 5 cartas en proceso.</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Contenido (resumen)</label>
+    <textarea class="form-control" name="content" rows="5" required>{{ letter.content if letter else "" }}</textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Guardar</button>
+  <a href="{{ url_for('letters_list') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

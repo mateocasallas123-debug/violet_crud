@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Detalle de Carta #{{ letter.id }}</h2>
+<div class="card mb-3">
+  <div class="card-body">
+    <p><strong>Cliente:</strong> {{ letter.client.name }} ({{ letter.client.city }})</p>
+    <p><strong>Doll:</strong> {{ letter.doll.name if letter.doll else "-" }}</p>
+    <p><strong>Fecha:</strong> {{ letter.created_on }}</p>
+    <p><strong>Estado:</strong>
+      <span class="badge bg-{% if letter.status=='borrador' %}secondary{% elif letter.status=='revisado' %}warning{% else %}success{% endif %}">
+        {{ letter.status }}
+      </span>
+    </p>
+    <p><strong>Contenido:</strong><br>{{ letter.content }}</p>
+    <div class="d-flex gap-2">
+      {% if letter.status != "enviado" %}
+      <form method="post" action="{{ url_for('letters_advance', id=letter.id) }}">
+        <button class="btn btn-warning" type="submit">Avanzar estado</button>
+      </form>
+      {% endif %}
+      <a class="btn btn-outline-secondary" href="{{ url_for('letters_edit', id=letter.id) }}">Editar</a>
+      {% if letter.status == "borrador" %}
+      <form method="post" action="{{ url_for('letters_delete', id=letter.id) }}" onsubmit="return confirm('¿Eliminar esta carta?');">
+        <button class="btn btn-danger" type="submit">Eliminar</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<a href="{{ url_for('letters_list') }}" class="btn btn-secondary">Volver</a>
+{% endblock %}

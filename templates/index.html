@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title">Dolls</h5>
+        <p class="display-6">{{ dolls_count }}</p>
+        <a href="{{ url_for('dolls_list') }}" class="btn btn-primary w-100">Ver</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title">Clientes</h5>
+        <p class="display-6">{{ clients_count }}</p>
+        <a href="{{ url_for('clients_list') }}" class="btn btn-primary w-100">Ver</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title">Cartas</h5>
+        <p class="display-6">{{ letters_count }}</p>
+        <a href="{{ url_for('letters_list') }}" class="btn btn-primary w-100">Ver</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h5 class="card-title">En proceso</h5>
+        <p class="display-6">{{ in_process }}</p>
+        <p class="text-muted">Enviadas: {{ sent }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info">
+  <strong>Tip:</strong> Crea clientes y Dolls primero, luego crea cartas. El sistema puede asignar automáticamente una Doll activa con menos de 5 cartas en proceso.
+</div>
+{% endblock %}

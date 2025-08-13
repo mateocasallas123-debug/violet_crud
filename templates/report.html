@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reporte por Doll</h2>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Doll</th><th>Total Cartas</th><th>Clientes distintos</th></tr>
+  </thead>
+  <tbody>
+    {% for id, name, total, distinct_clients in rows %}
+    <tr>
+      <td>{{ name }}</td>
+      <td>{{ total }}</td>
+      <td>{{ distinct_clients }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="alert alert-info">Los totales incluyen cartas en cualquier estado (borrador, revisado, enviado).</div>
+{% endblock %}

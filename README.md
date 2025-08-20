@@ -1,6 +1,6 @@
 # CH Postal - CRUD (Violet Evergarden)
 
-Aplicación CRUD en **Flask + SQLite** para gestionar **Auto Memory Dolls**, **Clientes** y **Cartas**, con lógica de negocio solicitada.
+Aplicación CRUD en **Flask + SQLite** para gestionar **Auto Memory Dolls**, **Clientes** y **Cartas**.
 
 ## Requisitos del reto (resumen)
 - CRUD de Dolls, Clientes y Cartas.
